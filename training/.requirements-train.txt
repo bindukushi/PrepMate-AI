@@ -1,0 +1,10 @@
+# Install ONLY on the cloud GPU machine (Linux + NVIDIA GPU). Not needed on your laptop.
+torch>=2.2
+transformers>=4.46
+datasets>=2.19
+accelerate>=0.30
+peft>=0.12
+trl>=0.20
+
+# Only needed if you use QLoRA (Linux + NVIDIA GPU only):
+bitsandbytes>=0.43

@@ -1,0 +1,340 @@
+[
+  {
+    "id": "sql-inner-vs-left-join",
+    "role": "python-developer",
+    "topic": "sql",
+    "difficulty": "easy",
+    "split": "train",
+    "question": "What is the difference between an INNER JOIN and a LEFT JOIN in SQL?",
+    "key_points": [
+      "INNER JOIN returns only rows that match in both tables",
+      "LEFT JOIN returns all rows from the left table plus matching rows from the right",
+      "Unmatched right-side columns are NULL in a LEFT JOIN",
+      "LEFT JOIN with a NULL check finds rows that have no match"
+    ],
+    "reference_answer": "An INNER JOIN returns only the rows where the join condition matches in both tables. A LEFT JOIN returns every row from the left table, plus the matching rows from the right table; when there is no match, the right table's columns are filled with NULL. For example, joining customers to orders with an INNER JOIN lists only customers who have placed orders, while a LEFT JOIN lists all customers, with NULL order details for those who have not ordered. A LEFT JOIN with WHERE orders.id IS NULL is a common way to find rows with no match.",
+    "follow_up_question": "How would you find customers who have never placed an order?",
+    "answers": [
+      {
+        "quality": "strong",
+        "text": "An INNER JOIN returns only the rows where the join condition matches in both tables. A LEFT JOIN returns all rows from the left table and the matching rows from the right; where nothing matches, the right-side columns are NULL. For customers and orders, an INNER JOIN gives only customers with orders, while a LEFT JOIN gives every customer, with NULLs for those without orders. I use a LEFT JOIN with a check for NULL on the right table to find customers who never ordered.",
+        "score": 10,
+        "correct_points": [
+          "Correct definitions of both joins",
+          "Clear customers and orders example",
+          "Mentioned the NULL check for finding unmatched rows"
+        ],
+        "missing_points": [],
+        "feedback": "Complete and well explained. You defined both joins, showed their difference with a clear example, and added the practical pattern for finding rows without a match."
+      },
+      {
+        "quality": "strong_paraphrase",
+        "text": "Both joins combine rows from two tables using a condition. With INNER JOIN, a row appears in the result only if it has a partner in both tables. LEFT JOIN keeps every row from the first (left) table regardless; if there is no partner row in the second table, those columns come back as NULL. So if I join employees to departments with a LEFT JOIN, employees without a department still appear.",
+        "score": 9,
+        "correct_points": [
+          "Correct description of both joins",
+          "Explained NULL for unmatched rows",
+          "Gave a valid example"
+        ],
+        "missing_points": [
+          "Did not mention filtering for NULL to find unmatched rows"
+        ],
+        "feedback": "Accurate and clearly explained, with a good example. Adding the IS NULL pattern for finding unmatched rows would make it complete."
+      },
+      {
+        "quality": "partial",
+        "text": "INNER JOIN gives matching rows. LEFT JOIN gives all rows.",
+        "score": 5,
+        "correct_points": [
+          "INNER JOIN returns matching rows"
+        ],
+        "missing_points": [
+          "LEFT JOIN returns all rows from the left table specifically, not from both tables",
+          "No mention of NULLs for unmatched rows",
+          "No example"
+        ],
+        "feedback": "The inner join part is right, but 'all rows' for a left join is incomplete: it means all rows from the left table, with NULLs where the right table has no match. Add that detail and an example."
+      },
+      {
+        "quality": "weak",
+        "text": "Both of them join two tables together. INNER JOIN is the standard one and LEFT JOIN is a bit different because it looks at the left table.",
+        "score": 3,
+        "correct_points": [
+          "Both join two tables"
+        ],
+        "missing_points": [
+          "Does not say which rows each join returns",
+          "No mention of NULL for unmatched rows",
+          "No example"
+        ],
+        "feedback": "The answer is too vague to show understanding. State that INNER JOIN returns only matching rows, while LEFT JOIN keeps all rows from the left table and fills missing right-side values with NULL."
+      },
+      {
+        "quality": "incorrect",
+        "text": "INNER JOIN returns all rows from both tables whether or not they match. LEFT JOIN removes duplicate rows from the left table.",
+        "score": 1,
+        "correct_points": [],
+        "missing_points": [
+          "INNER JOIN returns only matching rows",
+          "Returning all rows from both tables describes a FULL OUTER JOIN",
+          "LEFT JOIN keeps all left-table rows and does not remove duplicates"
+        ],
+        "feedback": "Both definitions are incorrect. INNER JOIN keeps only matching rows, and the behaviour you described for it belongs to a full outer join. A LEFT JOIN keeps all left-table rows and fills unmatched right-side columns with NULL."
+      }
+    ]
+  },
+  {
+    "id": "sql-index",
+    "role": "python-developer",
+    "topic": "sql",
+    "difficulty": "medium",
+    "split": "train",
+    "question": "What is a database index, and what are its trade-offs?",
+    "key_points": [
+      "An index is a data structure, commonly a B-tree, that avoids scanning the whole table",
+      "It speeds up reads that filter, join or sort on the indexed columns",
+      "It slows down writes because the index must be updated",
+      "It uses extra storage",
+      "Index frequently filtered columns; do not index everything or columns with few distinct values"
+    ],
+    "reference_answer": "An index is a separate data structure, most commonly a B-tree, that lets the database locate rows quickly without scanning the entire table, much like the index of a book. It speeds up queries that filter, join, or sort on the indexed columns. The trade-offs are that every INSERT, UPDATE, and DELETE must also update the index, which slows writes, and indexes consume extra storage. So you index columns that are frequently used in WHERE, JOIN, or ORDER BY clauses, and avoid indexing every column or columns with very few distinct values.",
+    "follow_up_question": "What is a composite index, and does the order of its columns matter?",
+    "answers": [
+      {
+        "quality": "strong",
+        "text": "An index is a data structure, usually a B-tree, that lets the database find rows without scanning the whole table, like the index at the back of a book. It makes SELECT queries that filter, join or sort on the indexed column much faster. The cost is that inserts, updates and deletes become slower because the index has to be maintained, and it uses extra disk space. So I index columns that are used often in WHERE and JOIN clauses, and I avoid indexing every column.",
+        "score": 9,
+        "correct_points": [
+          "Described what an index is and how it avoids full table scans",
+          "Correctly listed the write and storage costs",
+          "Gave a sensible guideline for choosing columns"
+        ],
+        "missing_points": [
+          "Did not mention that columns with few distinct values gain little from an index"
+        ],
+        "feedback": "Accurate and well balanced between benefits and costs. Adding that columns with few distinct values gain little from an index would round it out."
+      },
+      {
+        "quality": "strong_paraphrase",
+        "text": "Without an index, the database may have to read every row to find the ones that match a query, which gets slow on big tables. An index, typically stored as a B-tree, keeps the column's values in sorted order with pointers to the rows, so the database can jump straight to the matches. The price is on writes: every insert, update or delete also has to update the index, and the index takes up storage. Because of that I add indexes where queries filter or join often, not on every column.",
+        "score": 9,
+        "correct_points": [
+          "Explained full scan versus index lookup",
+          "Correct on the B-tree and sorted structure",
+          "Explained write overhead and storage cost"
+        ],
+        "missing_points": [
+          "Did not mention columns with few distinct values"
+        ],
+        "feedback": "Clear and technically sound, with a good explanation of why indexes help and what they cost. Mentioning low-selectivity columns would complete the picture."
+      },
+      {
+        "quality": "partial",
+        "text": "An index makes queries faster. You should add indexes to columns you search on.",
+        "score": 5,
+        "correct_points": [
+          "Indexes speed up queries",
+          "Index the columns you search on"
+        ],
+        "missing_points": [
+          "No explanation of how an index works",
+          "Does not mention the cost to writes and storage",
+          "Does not cover the trade-offs the question asked for"
+        ],
+        "feedback": "The benefit is stated correctly, but the question specifically asked about trade-offs. Explain that indexes slow down inserts, updates and deletes and use extra storage, and briefly describe how an index works."
+      },
+      {
+        "quality": "weak",
+        "text": "An index is like a table. You create it when you want the database to be organised.",
+        "score": 3,
+        "correct_points": [],
+        "missing_points": [
+          "An index is a separate lookup structure, not a table of data",
+          "Its purpose is faster lookups, not organising the data",
+          "No mention of trade-offs"
+        ],
+        "feedback": "This does not explain what an index is or why it is used. An index is a lookup structure that speeds up searches, with costs for writes and storage. Review these basics."
+      },
+      {
+        "quality": "incorrect",
+        "text": "An index speeds up everything in the database, including inserts and updates, and has no downsides, so you should put an index on every column.",
+        "score": 1,
+        "correct_points": [
+          "Indexes do speed up some queries"
+        ],
+        "missing_points": [
+          "Indexes slow down inserts, updates and deletes",
+          "Indexes use extra storage",
+          "Indexing every column is usually harmful, not helpful"
+        ],
+        "feedback": "There is a grain of truth, because indexes speed up reads, but the claim of no downsides is wrong. Every write must update the indexes, and they use storage, so indexing every column is poor practice."
+      }
+    ]
+  },
+  {
+    "id": "dbms-acid",
+    "role": "python-developer",
+    "topic": "dbms",
+    "difficulty": "medium",
+    "split": "train",
+    "question": "What are the ACID properties of a database transaction?",
+    "key_points": [
+      "Atomicity: all operations succeed or none do",
+      "Consistency: a transaction moves the database from one valid state to another and respects constraints",
+      "Isolation: concurrent transactions do not interfere with each other",
+      "Durability: committed changes survive crashes",
+      "A bank transfer is a typical example"
+    ],
+    "reference_answer": "ACID describes four guarantees of a reliable transaction. Atomicity means a transaction is all-or-nothing: if any step fails, everything is rolled back. Consistency means a transaction takes the database from one valid state to another, respecting rules such as constraints. Isolation means concurrent transactions do not see each other's partial work, so the result is as if they ran one at a time. Durability means that once a transaction is committed, its changes survive crashes or power loss. A bank transfer shows all four: the debit and credit must both happen, balances must stay valid, other transfers must not interfere, and the result must persist.",
+    "follow_up_question": "What problems can occur if isolation is weakened, and what is a dirty read?",
+    "answers": [
+      {
+        "quality": "strong",
+        "text": "ACID stands for Atomicity, Consistency, Isolation and Durability. Atomicity means a transaction is all or nothing, so if one step fails everything is rolled back. Consistency means the transaction moves the database from one valid state to another and respects constraints. Isolation means concurrent transactions don't see each other's unfinished changes. Durability means that once a transaction is committed, it survives crashes. In a bank transfer, the debit and credit must both happen, the balances must stay valid, other transfers must not interfere, and the result must be permanent.",
+        "score": 10,
+        "correct_points": [
+          "Named and defined atomicity correctly",
+          "Named and defined consistency, isolation and durability correctly",
+          "Tied all four properties to one bank transfer example"
+        ],
+        "missing_points": [],
+        "feedback": "Complete and accurate. You defined all four properties precisely and tied them together with a good example."
+      },
+      {
+        "quality": "strong_paraphrase",
+        "text": "A transaction should behave reliably, and ACID lists the guarantees. All or nothing is atomicity: if a transfer fails after the debit, the debit is undone. Consistency means the data always obeys the rules, like constraints, before and after. Isolation means two transactions running at once should not affect each other's intermediate results. Durability means after commit, the data is saved permanently even if the server crashes right afterwards.",
+        "score": 9,
+        "correct_points": [
+          "Accurate definition of all four properties",
+          "Used a transfer to explain atomicity"
+        ],
+        "missing_points": [
+          "Could apply all four properties to one example such as a bank transfer"
+        ],
+        "feedback": "Accurate on all four properties and clearly worded. Applying every property to a single example would make it even stronger."
+      },
+      {
+        "quality": "partial",
+        "text": "Atomicity means all or nothing. Durability means data is saved. Isolation and consistency I'm not sure about.",
+        "score": 5,
+        "correct_points": [
+          "Atomicity explained correctly",
+          "Durability is roughly right"
+        ],
+        "missing_points": [
+          "Isolation and consistency are not explained",
+          "Durability should say that committed changes survive crashes",
+          "No example"
+        ],
+        "feedback": "Atomicity is correct and durability is roughly right, but two of the four properties are missing. Be ready to explain isolation (concurrent transactions do not interfere) and consistency (the database stays valid)."
+      },
+      {
+        "quality": "weak",
+        "text": "ACID is about databases being safe. It has four parts that make sure the data does not get lost.",
+        "score": 3,
+        "correct_points": [
+          "ACID relates to the reliability of transactions"
+        ],
+        "missing_points": [
+          "Does not name the four properties",
+          "No definitions of atomicity, consistency, isolation or durability",
+          "No example"
+        ],
+        "feedback": "The general idea is right, but there is no real content. You need to name the four properties and explain each one."
+      },
+      {
+        "quality": "incorrect",
+        "text": "ACID stands for Access, Control, Integrity and Data. It is a security model that decides which users can read the database.",
+        "score": 0,
+        "correct_points": [],
+        "missing_points": [
+          "ACID stands for Atomicity, Consistency, Isolation and Durability",
+          "ACID describes transaction reliability, not user access control"
+        ],
+        "feedback": "The acronym is wrong and ACID is not a security model. It describes four guarantees that make database transactions reliable. Learn the four terms and what each one means."
+      }
+    ]
+  },
+  {
+    "id": "dbms-normalization",
+    "role": "python-developer",
+    "topic": "dbms",
+    "difficulty": "medium",
+    "split": "val",
+    "question": "What is database normalization, and why is it used?",
+    "key_points": [
+      "Organising data into tables to reduce redundancy and protect integrity",
+      "Prevents update, insert and delete anomalies",
+      "1NF: atomic values; 2NF: no partial dependency; 3NF: no transitive dependency",
+      "Trade-off: more tables and joins, so some designs denormalise for read speed"
+    ],
+    "reference_answer": "Normalization is the process of organising a database into well-structured tables to reduce data redundancy and protect data integrity. By storing each fact in one place, it prevents update, insert, and delete anomalies, such as having to change the same customer address in many rows. The normal forms are steps: 1NF requires atomic values with no repeating groups, 2NF removes partial dependencies on part of a composite key, and 3NF removes transitive dependencies between non-key columns. The trade-off is that normalised designs need more joins, so some systems denormalise selected tables to speed up reads.",
+    "follow_up_question": "When might you choose to denormalise a table?",
+    "answers": [
+      {
+        "quality": "strong",
+        "text": "Normalization is organising data into separate related tables so that each fact is stored only once, which reduces redundancy and keeps the data consistent. It prevents update, insert and delete anomalies, for example changing a customer's address in one place instead of many rows. The normal forms are the steps: 1NF means atomic values, 2NF removes partial dependencies on a composite key, and 3NF removes transitive dependencies. The downside is more joins, so sometimes you denormalise for read performance.",
+        "score": 10,
+        "correct_points": [
+          "Explained redundancy and integrity as the purpose",
+          "Gave an anomaly example and described 1NF, 2NF and 3NF accurately",
+          "Mentioned the join cost and denormalisation"
+        ],
+        "missing_points": [],
+        "feedback": "Complete and accurate. You covered the purpose, the anomalies, the three normal forms and the trade-off."
+      },
+      {
+        "quality": "strong_paraphrase",
+        "text": "The idea is to design tables so that data is not repeated. If a customer's address is copied into every order row, you must update many rows when it changes and might miss one, which is an update anomaly. Normalization splits the data into related tables linked by keys. In first normal form every column holds a single value, second normal form removes dependencies on only part of a key, and third normal form removes dependencies between non-key columns. It makes the data cleaner but queries need more joins.",
+        "score": 9,
+        "correct_points": [
+          "Explained redundancy and the update anomaly with an example",
+          "Described 1NF, 2NF and 3NF accurately",
+          "Mentioned the cost of extra joins"
+        ],
+        "missing_points": [
+          "Did not mention denormalisation as a deliberate trade-off"
+        ],
+        "feedback": "A clear explanation with a good anomaly example and correct normal forms. Mentioning when teams choose to denormalise would complete it."
+      },
+      {
+        "quality": "partial",
+        "text": "Normalization means splitting a table into smaller tables to reduce duplicate data. There are normal forms like 1NF, 2NF and 3NF.",
+        "score": 6,
+        "correct_points": [
+          "Reducing duplicate data by splitting tables",
+          "Named the normal forms"
+        ],
+        "missing_points": [
+          "Does not explain what 1NF, 2NF or 3NF require",
+          "No mention of anomalies or data integrity",
+          "No trade-offs"
+        ],
+        "feedback": "The core purpose is correct and you named the normal forms, but you did not explain them or the problems normalisation solves. Describe the anomalies it prevents and what each normal form requires."
+      },
+      {
+        "quality": "weak",
+        "text": "Normalization is about making the database smaller and faster to open. You do it by deleting old data.",
+        "score": 3,
+        "correct_points": [],
+        "missing_points": [
+          "Normalization reorganises tables to reduce redundancy; it does not delete data",
+          "Its main goal is integrity and avoiding anomalies",
+          "No mention of normal forms"
+        ],
+        "feedback": "This misunderstands the purpose. Normalization does not delete data, it restructures tables so each fact is stored once. Review redundancy, anomalies and the normal forms."
+      },
+      {
+        "quality": "incorrect",
+        "text": "Normalization is the process of combining all tables into one big table so there is no need for joins. 3NF means a table has three columns.",
+        "score": 1,
+        "correct_points": [],
+        "missing_points": [
+          "Normalization splits data into more tables, not one",
+          "Third normal form removes transitive dependencies; it is not about column count"
+        ],
+        "feedback": "Both statements are incorrect. Normalization usually produces more tables, linked by keys, not one large table, and 3NF is about removing transitive dependencies. Combining tables is closer to denormalisation."
+      }
+    ]
+  }
+]

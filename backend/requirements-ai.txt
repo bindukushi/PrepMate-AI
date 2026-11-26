@@ -1,0 +1,10 @@
+# ---------- LLM inference ----------
+torch>=2.2
+transformers>=4.40
+accelerate>=0.29
+peft>=0.12
+
+# ---------- RAG ----------
+sentence-transformers>=2.7
+faiss-cpu>=1.8
+pypdf>=4.0

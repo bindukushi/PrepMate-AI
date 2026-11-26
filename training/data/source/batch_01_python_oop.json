@@ -1,0 +1,354 @@
+[
+  {
+    "id": "py-list-vs-tuple",
+    "role": "python-developer",
+    "topic": "python",
+    "difficulty": "easy",
+    "split": "train",
+    "question": "What is the difference between a list and a tuple in Python?",
+    "key_points": [
+      "A list is mutable; a tuple is immutable",
+      "A tuple whose items are hashable can be a dictionary key or set member; a list cannot",
+      "Lists suit collections that change; tuples suit fixed groups of values",
+      "Tuples are slightly more memory efficient"
+    ],
+    "reference_answer": "A list is mutable: you can add, remove, or change items after creating it. A tuple is immutable: once created, its contents cannot be changed. Because of this, a tuple whose items are all hashable can be used as a dictionary key or stored in a set, while a list cannot. Use a list for a collection that changes, such as a to-do list, and a tuple for a fixed group of values, such as (x, y) coordinates. Tuples are also slightly lighter in memory.",
+    "follow_up_question": "Can a tuple contain a list, and if so, can you change that list?",
+    "answers": [
+      {
+        "quality": "strong",
+        "text": "A list is mutable, so you can append, remove or change items after it is created. A tuple is immutable, so its contents can't change once it is made. That's why a tuple of hashable values can be a dictionary key, but a list can't. I use lists for collections that grow or change, and tuples for fixed groups like coordinates.",
+        "score": 9,
+        "correct_points": [
+          "Explained mutable versus immutable clearly",
+          "Linked immutability to use as dictionary keys",
+          "Gave sensible use cases"
+        ],
+        "missing_points": [
+          "Could mention that tuples use slightly less memory"
+        ],
+        "feedback": "Accurate and well organised. You explained the core difference and connected it to a practical consequence. Adding the memory point, or noting that a tuple can contain mutable objects, would make it complete."
+      },
+      {
+        "quality": "strong_paraphrase",
+        "text": "Both store ordered sequences, but lists are written with square brackets and can be modified in place, for example with append or by assigning to an index. Tuples use parentheses and cannot be modified after creation. Since tuples never change, they are hashable when their items are, so they work as dict keys or set elements. Tuples are also a bit more memory efficient.",
+        "score": 8,
+        "correct_points": [
+          "Both are ordered sequences",
+          "Correct on mutability and hashability",
+          "Mentioned memory efficiency"
+        ],
+        "missing_points": [
+          "Did not say when to choose a list and when to choose a tuple"
+        ],
+        "feedback": "Mostly complete and precise. The hashability and memory points are good, but you did not say when to choose a list versus a tuple, which interviewers usually ask about."
+      },
+      {
+        "quality": "partial",
+        "text": "A list can be changed and a tuple cannot. Lists use square brackets and tuples use round brackets.",
+        "score": 5,
+        "correct_points": [
+          "Stated mutable versus immutable",
+          "Correct syntax for each"
+        ],
+        "missing_points": [
+          "No explanation of why it matters, such as use as dictionary keys",
+          "No use cases",
+          "No example"
+        ],
+        "feedback": "The core fact is right, but the answer stays at surface level. An interviewer will want to hear the consequences of immutability and when you would choose each type."
+      },
+      {
+        "quality": "weak",
+        "text": "Tuples are like lists but faster. You use them when you do not want to write much code.",
+        "score": 3,
+        "correct_points": [
+          "Tuples can be slightly faster to create than lists"
+        ],
+        "missing_points": [
+          "Never mentions mutability, which is the key difference",
+          "The reason to use a tuple is not about writing less code",
+          "No example"
+        ],
+        "feedback": "This misses the main difference, which is that lists are mutable and tuples are not. The speed point is only a minor detail, and the reason given for using tuples is not accurate."
+      },
+      {
+        "quality": "incorrect",
+        "text": "A tuple is mutable and a list is immutable. That is why lists can be used as dictionary keys but tuples cannot.",
+        "score": 1,
+        "correct_points": [],
+        "missing_points": [
+          "The mutability claims are reversed: lists are mutable and tuples are immutable",
+          "Only hashable (immutable) objects can be dictionary keys, so tuples can be keys and lists cannot"
+        ],
+        "feedback": "The two definitions are swapped. Lists are mutable and tuples are immutable, which is also why a tuple can be a dictionary key and a list cannot. Review this fundamental before your interview."
+      }
+    ]
+  },
+  {
+    "id": "py-generators",
+    "role": "python-developer",
+    "topic": "python",
+    "difficulty": "medium",
+    "split": "test",
+    "question": "What is a generator in Python and why would you use one?",
+    "key_points": [
+      "A generator produces values lazily, one at a time, using yield",
+      "It keeps its local state between calls and resumes after each yield",
+      "It is memory efficient for large or infinite sequences",
+      "It can be created with a generator function or a generator expression",
+      "It can be iterated only once"
+    ],
+    "reference_answer": "A generator is an object that produces values one at a time instead of building the whole sequence in memory. You create one with a function that uses yield, or with a generator expression like (x * x for x in range(10)). Each time you ask for the next value, the function runs until it reaches yield, returns that value, and pauses with its local state preserved. This makes generators memory efficient for large or even infinite sequences, such as reading a huge file line by line. A generator can only be iterated once.",
+    "follow_up_question": "What is the difference between a generator expression and a list comprehension?",
+    "answers": [
+      {
+        "quality": "strong",
+        "text": "A generator is a function that uses yield to hand back values one at a time instead of returning a full list. Python pauses the function at each yield and remembers its local variables, then continues from there on the next call. This is lazy evaluation, so a generator can handle very large or infinite data, like reading a big file line by line, without loading everything into memory. The downside is that you can only loop over it once.",
+        "score": 9,
+        "correct_points": [
+          "Explained yield and pausing with preserved state",
+          "Explained lazy evaluation and the memory benefit",
+          "Gave a realistic use case and the single-use limitation"
+        ],
+        "missing_points": [
+          "Did not mention generator expressions"
+        ],
+        "feedback": "Excellent explanation covering how generators work, why they save memory, and their main limitation. Mentioning generator expressions as a shorthand would round it out."
+      },
+      {
+        "quality": "strong_paraphrase",
+        "text": "Instead of computing everything up front, a generator computes the next item only when you ask for it. You write it like a normal function but use yield rather than return, or you use a generator expression with parentheses. Because only one value exists at a time, memory use stays small even for something like a stream of a million records. Once it is exhausted you have to create a new generator to go through the data again.",
+        "score": 8,
+        "correct_points": [
+          "Described lazy computation",
+          "Mentioned both yield functions and generator expressions",
+          "Explained the memory benefit and the single pass"
+        ],
+        "missing_points": [
+          "Did not explain that the function pauses at yield and keeps its local state between calls"
+        ],
+        "feedback": "Mostly correct and well explained, with both yield functions and generator expressions covered. The one gap is the mechanism: say that the function pauses at yield and keeps its local state between calls."
+      },
+      {
+        "quality": "partial",
+        "text": "A generator uses yield instead of return. It is useful because it saves memory.",
+        "score": 5,
+        "correct_points": [
+          "Identified yield as the key keyword",
+          "Mentioned memory savings"
+        ],
+        "missing_points": [
+          "Does not explain how values are produced lazily, one at a time",
+          "No explanation of why memory is saved",
+          "No example or limitation"
+        ],
+        "feedback": "These are the right keywords, but the answer does not explain how a generator works. Describe how execution pauses at yield and resumes later, and give an example such as reading a large file."
+      },
+      {
+        "quality": "weak",
+        "text": "A generator is something you can loop over, like a list. It is a special kind of function. I have seen it used in some libraries.",
+        "score": 3,
+        "correct_points": [
+          "A generator can be looped over",
+          "It is created from a special kind of function"
+        ],
+        "missing_points": [
+          "No mention of yield",
+          "No explanation of lazy, one-at-a-time production",
+          "No explanation of why generators are used"
+        ],
+        "feedback": "The answer is vague. It correctly says a generator can be looped over, but gives no mechanism or purpose. Explain yield, lazy evaluation, and a concrete use case."
+      },
+      {
+        "quality": "incorrect",
+        "text": "A generator is a function that returns a list and stores every value in memory so that it can be reused many times. It is mainly used to make code run in parallel on several CPU cores.",
+        "score": 1,
+        "correct_points": [],
+        "missing_points": [
+          "Generators do not build or store the full list; they produce values lazily",
+          "A generator can be iterated only once, not reused many times",
+          "Generators do not provide parallelism"
+        ],
+        "feedback": "Several claims are wrong. A generator yields values one at a time without storing them all, can be consumed only once, and does not run code in parallel. Re-read how yield and lazy evaluation work."
+      }
+    ]
+  },
+  {
+    "id": "oop-inheritance-vs-composition",
+    "role": "python-developer",
+    "topic": "oop",
+    "difficulty": "medium",
+    "split": "train",
+    "question": "Explain the difference between inheritance and composition in object-oriented programming. When would you prefer composition?",
+    "key_points": [
+      "Inheritance models an is-a relationship: a subclass extends a base class",
+      "Composition models a has-a relationship: an object contains other objects",
+      "Composition gives looser coupling and more flexibility, and parts can be swapped",
+      "Deep inheritance hierarchies are fragile and tightly coupled",
+      "Prefer composition when one class is not truly a kind of the other"
+    ],
+    "reference_answer": "Inheritance models an is-a relationship: a subclass reuses and extends a base class, for example a Dog is an Animal. Composition models a has-a relationship: an object is built from other objects, for example a Car has an Engine. Inheritance couples the subclass tightly to its parent, so changes in the parent can break children, and deep hierarchies become hard to understand. Composition keeps classes loosely coupled and lets you swap parts, even at runtime. A common guideline is to prefer composition unless the subclass truly is a specialised kind of the parent.",
+    "follow_up_question": "Can you give an example where inheritance is the better choice?",
+    "answers": [
+      {
+        "quality": "strong",
+        "text": "Inheritance is an is-a relationship, where a subclass extends a parent class and gets its behaviour, like Dog extending Animal. Composition is a has-a relationship, where a class holds instances of other classes, like a Car holding an Engine object. I prefer composition when the classes are not really a kind of each other, because inheritance couples the child tightly to the parent and deep hierarchies become fragile. With composition I can swap components, for example give a Car a different Engine, without changing the class.",
+        "score": 9,
+        "correct_points": [
+          "Correct is-a versus has-a distinction with examples",
+          "Explained tight coupling and fragile hierarchies",
+          "Mentioned swapping components"
+        ],
+        "missing_points": [
+          "Could add a concrete case where inheritance is still the right choice"
+        ],
+        "feedback": "Strong answer with clear examples and a sound reason for preferring composition. You could balance it by noting when inheritance is appropriate."
+      },
+      {
+        "quality": "strong_paraphrase",
+        "text": "With inheritance, one class derives from another, so it automatically gets the parent's methods and attributes; it expresses that a subclass is a specialised version of the parent. With composition, a class keeps other objects as attributes and delegates work to them, so it expresses that it has those parts. The common advice is to favour composition because it is more flexible and avoids the problems of long inheritance chains, where a change in a base class can unexpectedly break many subclasses. Inheritance still makes sense for a true is-a relationship such as a Circle being a Shape.",
+        "score": 9,
+        "correct_points": [
+          "Accurate definitions of both approaches",
+          "Explained delegation and flexibility",
+          "Recognised when inheritance is still appropriate"
+        ],
+        "missing_points": [
+          "Did not mention that composition lets behaviour change at runtime"
+        ],
+        "feedback": "Accurate and balanced. You covered both approaches and when each fits. Mentioning runtime flexibility would strengthen the case for composition."
+      },
+      {
+        "quality": "partial",
+        "text": "Inheritance is when a class gets the methods of another class. Composition is when you use one class inside another class.",
+        "score": 5,
+        "correct_points": [
+          "Basic definition of inheritance",
+          "Basic definition of composition"
+        ],
+        "missing_points": [
+          "No is-a versus has-a distinction",
+          "Does not say when to prefer composition",
+          "No discussion of coupling or flexibility",
+          "No example"
+        ],
+        "feedback": "Both definitions are correct but basic. The question also asked when you would prefer composition, which this answer does not address. Cover the is-a and has-a relationships and the trade-offs."
+      },
+      {
+        "quality": "weak",
+        "text": "Inheritance is better because you can reuse code. Composition is not used much in Python.",
+        "score": 3,
+        "correct_points": [
+          "Inheritance does enable code reuse"
+        ],
+        "missing_points": [
+          "Composition is common in Python and in general design",
+          "Does not explain what composition is",
+          "Does not discuss the drawbacks of inheritance or when to prefer composition"
+        ],
+        "feedback": "Code reuse is a real benefit of inheritance, but the answer does not define composition and wrongly suggests it is rarely used. Composition is widely used and often preferred. Explain both concepts and their trade-offs."
+      },
+      {
+        "quality": "incorrect",
+        "text": "Composition and inheritance are the same thing. Both mean a class copying all the code from another class. The only difference is that composition is used in Java and inheritance is used in Python.",
+        "score": 0,
+        "correct_points": [],
+        "missing_points": [
+          "They are different relationships: inheritance is is-a, composition is has-a",
+          "Composition means holding other objects, not copying code",
+          "Both ideas are available in both Java and Python"
+        ],
+        "feedback": "The answer treats two different concepts as identical and ties them to specific languages, which is not accurate. Inheritance extends a class (is-a), while composition builds an object from other objects (has-a). Both exist in Python and Java."
+      }
+    ]
+  },
+  {
+    "id": "oop-encapsulation",
+    "role": "python-developer",
+    "topic": "oop",
+    "difficulty": "easy",
+    "split": "val",
+    "question": "What is encapsulation in object-oriented programming, and how is it done in Python?",
+    "key_points": [
+      "Bundling data and the methods that use it into one class",
+      "Restricting direct access to internal state to protect it",
+      "Python uses naming conventions: a single underscore for internal use, a double underscore for name mangling",
+      "The @property decorator gives controlled access with validation",
+      "Python does not enforce true privacy"
+    ],
+    "reference_answer": "Encapsulation means bundling data and the methods that work on it inside a class, and controlling how outside code can access that data so the object stays in a valid state. Python has no strict private keyword. Instead it uses conventions: a single leading underscore, like _balance, signals that an attribute is internal, and a double leading underscore triggers name mangling to make accidental access harder. For controlled access you can use the @property decorator to add validation in getters and setters. Python relies on developers following these conventions rather than enforcing privacy.",
+    "follow_up_question": "What does name mangling do to an attribute that starts with a double underscore?",
+    "answers": [
+      {
+        "quality": "strong",
+        "text": "Encapsulation means keeping an object's data and the methods that use it together in a class, and limiting direct access to the data so it can't be put into an invalid state. Python doesn't have true private attributes, so it relies on conventions: a single underscore means internal use, and a double underscore triggers name mangling. For validation I use the @property decorator so I can check values when they are set, for example rejecting a negative balance.",
+        "score": 9,
+        "correct_points": [
+          "Defined encapsulation correctly and said why it matters",
+          "Knew Python relies on conventions, not true privacy",
+          "Used @property with a realistic validation example"
+        ],
+        "missing_points": [
+          "Did not explain what name mangling actually does"
+        ],
+        "feedback": "Accurate and practical. You correctly noted that Python does not enforce privacy and showed how @property adds validation. Briefly explaining how name mangling renames the attribute would complete it."
+      },
+      {
+        "quality": "strong_paraphrase",
+        "text": "It is about hiding the internal details of a class and exposing only a controlled interface. In Python you mark internal attributes with a leading underscore, such as _balance, and anything with two underscores gets its name changed internally, so it is harder to touch from outside. Python won't actually stop you from accessing them, though. When I need rules around reading or setting a value, I use properties. That keeps the data and the logic that protects it in one place.",
+        "score": 9,
+        "correct_points": [
+          "Described hiding internals behind a controlled interface",
+          "Correct on underscore conventions and on Python not enforcing privacy",
+          "Mentioned properties for rules around access"
+        ],
+        "missing_points": [
+          "Could name the @property decorator and show a short validation example"
+        ],
+        "feedback": "Clear and correct, including the honest point that Python does not enforce privacy. A short example using @property would make the answer more concrete."
+      },
+      {
+        "quality": "partial",
+        "text": "Encapsulation means hiding data in a class. In Python you can put an underscore before a variable name to make it private.",
+        "score": 5,
+        "correct_points": [
+          "Basic idea of hiding data",
+          "Knows the underscore convention exists"
+        ],
+        "missing_points": [
+          "An underscore is a convention for internal use, not real privacy",
+          "No mention of double underscore name mangling or @property",
+          "Does not mention bundling data with methods"
+        ],
+        "feedback": "The main idea is right, but calling an underscore attribute private is misleading, because Python does not enforce privacy. Mention name mangling, properties, and the idea of bundling data with methods."
+      },
+      {
+        "quality": "weak",
+        "text": "Encapsulation is when you put code inside a class. It is used to make the program run faster.",
+        "score": 3,
+        "correct_points": [
+          "Encapsulation involves classes"
+        ],
+        "missing_points": [
+          "Encapsulation is about restricting access to data, not about speed",
+          "No mention of hiding or protecting internal state",
+          "Nothing about how Python does it"
+        ],
+        "feedback": "Putting code in a class is only part of the story, and encapsulation is not a performance technique. It is about protecting an object's internal state by controlling access to it. Review the idea and Python's conventions."
+      },
+      {
+        "quality": "incorrect",
+        "text": "Encapsulation means one class inheriting from another class. In Python, double underscores make an attribute completely private so nobody can ever access it.",
+        "score": 1,
+        "correct_points": [],
+        "missing_points": [
+          "Inheriting from another class is inheritance, not encapsulation",
+          "Double underscores trigger name mangling; the attribute can still be reached through the mangled name",
+          "Python does not enforce true privacy"
+        ],
+        "feedback": "This confuses encapsulation with inheritance, and overstates what double underscores do. Name mangling renames the attribute, but it can still be accessed. Review encapsulation and Python's privacy conventions."
+      }
+    ]
+  }
+]

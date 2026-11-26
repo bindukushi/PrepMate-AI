@@ -1,0 +1,84 @@
+"""Prints a readable summary of a finished training run (uses only the standard library).
+
+Usage:  python training/scripts/summarize_run.py qwen2.5-1.5b-lora-v1
+"""
+
+import argparse
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def fmt(value, digits: int = 4) -> str:
+    return "-" if value is None else f"{value:.{digits}f}"
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Summarize a training run")
+    parser.add_argument("run_name")
+    parser.add_argument(
+        "--root",
+        help="Folder that contains the run folder (default: training/outputs)",
+    )
+    args = parser.parse_args()
+
+    base = Path(args.root) if args.root else ROOT / "training" / "outputs"
+    run_dir = base / args.run_name
+    if not (run_dir / "run_info.json").exists():
+        print(f"Could not find {run_dir / 'run_info.json'}")
+        return 1
+
+    info = json.loads((run_dir / "run_info.json").read_text(encoding="utf-8"))
+    log = json.loads((run_dir / "train_log.json").read_text(encoding="utf-8"))
+
+    print(f"Run:            {info['run_name']}")
+    print(f"Base model:     {info['base_model']}  (QLoRA: {info['use_qlora']})")
+    print(f"GPU:            {info['hardware']['gpu']}")
+    print(f"Duration:       {info['duration_seconds']} seconds")
+    datasets = info["datasets"]
+    print(f"Train examples: {datasets['train']['examples']}   Val examples: {datasets['val']['examples']}")
+    print(f"Libraries:      {info['libraries']}")
+
+    train_steps = [entry for entry in log if "loss" in entry and "eval_loss" not in entry]
+    evals = [entry for entry in log if "eval_loss" in entry]
+
+    print("\nTraining loss (lower is better; it should generally fall):")
+    print(f"  {'step':>5} {'epoch':>6} {'loss':>9} {'token accuracy':>15}")
+    for entry in train_steps:
+        print(
+            f"  {entry.get('step', '-'):>5} {fmt(entry.get('epoch'), 2):>6} "
+            f"{fmt(entry.get('loss')):>9} {fmt(entry.get('mean_token_accuracy')):>15}"
+        )
+
+    print("\nValidation loss (measured at the end of each epoch):")
+    for entry in evals:
+        print(
+            f"  epoch {fmt(entry.get('epoch'), 1):>4}: eval_loss {fmt(entry.get('eval_loss'))}"
+            f"   token accuracy {fmt(entry.get('eval_mean_token_accuracy'))}"
+        )
+
+    if train_steps:
+        print(f"\nFirst training loss {fmt(train_steps[0].get('loss'))} -> last {fmt(train_steps[-1].get('loss'))}")
+    if len(evals) >= 2 and evals[-1]["eval_loss"] > evals[0]["eval_loss"]:
+        print("WARNING: validation loss ended higher than it started. The model may be overfitting a tiny dataset.")
+    if len(evals) < 2:
+        print("Note: fewer than two validation measurements, so there is no trend to read.")
+
+    adapter_dir = run_dir / "adapter"
+    print("\nAdapter files:")
+    if adapter_dir.exists():
+        for path in sorted(adapter_dir.iterdir()):
+            print(f"  {path.name:<32} {path.stat().st_size / 1024:>10.1f} KB")
+    else:
+        print("  (no adapter folder here)")
+
+    print(
+        "\nReminder: lower loss on a few examples does not prove the model evaluates answers better. "
+        "That is tested on the held-out test set in Phase 10."
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
